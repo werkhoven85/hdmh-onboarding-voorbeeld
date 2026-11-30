@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Welkom bij Humanitas DMH</title>
+<!-- iFrame-versie voor een AFAS OutSite integratiepagina (methode 2, zonder integratiesleutels).
+     Geen eigen header/footer: die levert OutSite. Afbeeldingen staan in de map img/ naast dit bestand.
+     Pas ONBOARDING_URL hieronder aan naar de OutSite-pagina van het type Onboarden. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap">
+<style>
+/* Layout: vaste OutSite-header, daarna een verhalende scroll van 'ja' naar 'thuisvoelen', gedragen door het blad-motief (vierkant met één ronde hoek) */
+:root{
+  --navy:#0F3067; --sky:#37B1E1; --sun:#FDB900;
+  --ink:#1b2b4a; --muted:#5b6a86; --line:#dde6f1;
+  --paper:#ffffff; --mist:#eef5fb; --sunsoft:#fff5d6;
+  --f:'Open Sans',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
+  --leaf:0 0 64% 0;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--f);font-size:16px;line-height:1.65}
+h1,h2,h3{color:var(--navy);line-height:1.15;text-wrap:balance;margin:0}
+p{margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.eyebrow{font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--sky)}
+
+html,body{margin:0}
+img{max-width:100%}
+[hidden]{display:none!important}
+/* Startdatum kiezen (geen persoonsgegevens beschikbaar in methode 2) */
+.pick{margin-top:20px;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.pick label{font-weight:700;font-size:.92rem}
+.pick input{font:600 1rem var(--f);color:var(--navy);border:2px solid var(--navy);border-radius:10px;padding:8px 10px;background:#fff}
+.pick input:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.linkbtn{background:none;border:0;padding:0;font:600 .85rem var(--f);color:var(--navy);text-decoration:underline;cursor:pointer;margin-top:10px}
+
+/* ===== Hero ===== */
+.hero{position:relative;background:var(--navy);overflow:hidden}
+.hero img.photo{display:block;width:100%;height:clamp(300px,44vw,560px);object-fit:cover;object-position:50% 30%}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,48,103,.78) 0%,rgba(15,48,103,.25) 48%,rgba(15,48,103,0) 70%)}
+.hero .inner{position:absolute;inset:0;display:flex;align-items:center}
+.hero-card{background:var(--sun);color:var(--navy);border-radius:var(--leaf);padding:34px 54px 46px 34px;max-width:520px;box-shadow:0 20px 50px rgba(15,48,103,.25);animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+.hero-card .eyebrow{color:var(--navy);opacity:.75}
+.hero-card h1{font-size:clamp(2.1rem,4.6vw,3.6rem);font-weight:800;letter-spacing:-.02em;margin:8px 0 12px}
+.hero-card p{font-size:1.05rem;max-width:36ch}
+.count{display:flex;gap:10px;margin-top:22px}
+.count div{background:var(--navy);color:#fff;border-radius:10px 10px 22px 10px;padding:10px 14px;min-width:72px;text-align:center}
+.count b{display:block;font-size:1.6rem;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.count span{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
+@keyframes rise{from{transform:translateY(18px)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+@media (max-width:760px){
+  .hero .inner{position:static;display:block;background:var(--navy);padding-block:0 28px}
+  .hero .shade{display:none}
+  .hero img.photo{height:260px}
+  .hero-card{margin-top:-60px;position:relative;padding:26px 34px 34px 24px}
+}
+
+/* ===== Startkaart ===== */
+.facts{background:var(--navy);color:#fff}
+.facts .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:0;padding-block:26px}
+.facts .f{padding:6px 22px;border-left:1px solid rgba(255,255,255,.18)}
+.facts .f:first-child{border-left:0;padding-left:0}
+.facts small{display:block;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--sky);font-weight:700}
+.facts strong{font-size:1.05rem}
+@media (max-width:760px){.facts .wrap{grid-template-columns:1fr 1fr;gap:16px}.facts .f{border:0;padding:0}}
+
+section{padding-block:84px}
+@media (max-width:760px){section{padding-block:56px}}
+
+/* ===== Welkomstwoord ===== */
+.welcome .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:center}
+.welcome h2{font-size:clamp(1.8rem,3.2vw,2.6rem);font-weight:800;margin:10px 0 18px}
+.welcome .body{display:grid;gap:14px;max-width:60ch;color:var(--muted)}
+.sign{display:flex;align-items:center;gap:14px;margin-top:26px}
+.sign .av{width:54px;height:54px;border-radius:50% 50% 50% 0;background:var(--sky);color:#fff;display:grid;place-items:center;font-weight:800}
+.sign b{color:var(--navy);display:block}
+.video{position:relative;border-radius:var(--leaf);overflow:hidden;aspect-ratio:4/5;max-width:100%;background:var(--mist)}
+.video img{width:100%;height:100%;object-fit:cover;object-position:62% 50%}
+.video button{position:absolute;left:24px;bottom:24px;display:flex;align-items:center;gap:12px;background:#fff;color:var(--navy);border:0;border-radius:40px;padding:10px 20px 10px 10px;font:700 .95rem var(--f);cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.video button i{width:38px;height:38px;border-radius:50%;background:var(--sun);display:grid;place-items:center}
+.video button:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+@media (max-width:860px){.welcome .wrap{grid-template-columns:1fr;gap:36px}.video{aspect-ratio:16/11}}
+
+/* ===== Checklist ===== */
+.todo{background:var(--mist)}
+.todo-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:34px}
+.todo-head h2{font-size:clamp(1.8rem,3.2vw,2.6rem);font-weight:800;margin-top:10px}
+.todo-head p{color:var(--muted);max-width:52ch;margin-top:10px}
+.meter{min-width:240px}
+.meter .lbl{display:flex;justify-content:space-between;font-weight:700;color:var(--navy);font-size:.92rem;font-variant-numeric:tabular-nums}
+.meter .bar{height:12px;background:#fff;border-radius:12px;margin-top:8px;overflow:hidden;border:1px solid var(--line)}
+.meter .bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sky),var(--navy));border-radius:12px;transition:width .4s}
+.tasks{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.task{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:start;background:#fff;border:1px solid var(--line);border-radius:14px 14px 30px 14px;padding:18px 20px;cursor:pointer;transition:border-color .2s, transform .2s}
+.task:hover{border-color:var(--sky);transform:translateY(-2px)}
+.task input{appearance:none;width:26px;height:26px;border:2px solid var(--sky);border-radius:8px 8px 14px 8px;margin:2px 0 0;cursor:pointer;display:grid;place-items:center;transition:background .2s}
+.task input:checked{background:var(--sky)}
+.task input:checked::after{content:"";width:7px;height:12px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.task input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.task h3{font-size:1.02rem;font-weight:700}
+.task p{font-size:.9rem;color:var(--muted);margin-top:4px}
+.task .when{font-size:.74rem;font-weight:700;color:var(--navy);background:var(--sunsoft);border-radius:20px;padding:3px 10px;white-space:nowrap}
+.task.done h3{text-decoration:line-through;color:var(--muted)}
+.task.done .when{background:var(--mist);color:var(--muted)}
+.task > div{min-width:0}
+@media (max-width:760px){.tasks{grid-template-columns:1fr}.task{grid-template-columns:auto 1fr}.task .when{grid-column:2;justify-self:start}}
+
+/* ===== Tijdlijn ===== */
+.journey h2{font-size:clamp(1.8rem,3.2vw,2.6rem);font-weight:800;margin:10px 0 44px;max-width:22ch}
+.path{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+.path::before{content:"";position:absolute;left:0;right:0;top:27px;height:4px;background:repeating-linear-gradient(90deg,var(--sky) 0 14px,transparent 14px 22px)}
+.stop{position:relative;min-width:0}
+.stop .dot{width:58px;height:58px;border-radius:var(--leaf);background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800;font-size:.95rem;position:relative}
+.stop:nth-child(1) .dot{background:var(--sun);color:var(--navy)}
+.stop h3{font-size:1.05rem;margin:18px 0 6px}
+.stop p{font-size:.9rem;color:var(--muted)}
+@media (max-width:860px){.path{grid-template-columns:1fr;gap:26px}.path::before{left:27px;right:auto;top:0;bottom:0;width:4px;height:auto;background:repeating-linear-gradient(180deg,var(--sky) 0 14px,transparent 14px 22px)}.stop{display:grid;grid-template-columns:58px 1fr;gap:18px}.stop h3{margin-top:4px}}
+
+/* ===== Collega's ===== */
+.people{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.people::after{content:"";position:absolute;right:-90px;top:-90px;width:300px;height:300px;background:var(--sky);opacity:.18;border-radius:var(--leaf)}
+.people .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center;position:relative;z-index:1}
+.people h2{color:#fff;font-size:clamp(1.8rem,3.2vw,2.6rem);font-weight:800;margin:10px 0 16px}
+.people .lead{color:#c9d6ea;max-width:50ch}
+.teamimg{max-width:420px;width:100%}
+.buddy{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px}
+.pcard{background:#fff;color:var(--ink);border-radius:16px 16px 50px 16px;overflow:hidden}
+.pcard img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 20%;display:block}
+.pcard div{padding:14px 18px 22px}
+.pcard small{color:var(--sky);font-weight:700;font-size:.74rem;letter-spacing:.08em;text-transform:uppercase}
+.pcard b{display:block;color:var(--navy);font-size:1.1rem}
+.pcard q{font-style:italic;color:var(--muted);font-size:.92rem}
+@media (max-width:860px){.people .wrap{grid-template-columns:1fr}.teamimg{max-width:300px}}
+@media (max-width:480px){.buddy{grid-template-columns:1fr}}
+
+/* ===== Praktisch ===== */
+.practical h2{font-size:clamp(1.8rem,3.2vw,2.6rem);font-weight:800;margin:10px 0 30px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:18px 0;font-weight:700;color:var(--navy);display:flex;justify-content:space-between;gap:16px;font-size:1.02rem}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.4rem;line-height:1;color:var(--sky);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+summary:focus-visible{outline:3px solid var(--sky);outline-offset:4px}
+details p{padding:0 0 18px;color:var(--muted);max-width:60ch}
+.contact{background:var(--sunsoft);border-radius:20px 20px 90px 20px;padding:34px}
+.contact h3{font-size:1.35rem;font-weight:800}
+.contact p{color:var(--ink);margin-top:10px}
+.contact dl{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin:20px 0 0}
+.contact dt{font-weight:700;color:var(--navy)}
+.contact dd{margin:0;user-select:all}
+.btn{display:inline-flex;align-items:center;gap:10px;margin-top:24px;background:var(--navy);color:#fff;text-decoration:none;font-weight:700;padding:13px 22px;border-radius:30px}
+.btn:hover{background:var(--sky)}
+@media (max-width:860px){.grid2{grid-template-columns:1fr;gap:36px}}
+
+footer.site{background:var(--navy);color:#c9d6ea;font-size:.85rem}
+footer.site .wrap{padding-block:26px;text-align:center}
+.demo{font-size:.75rem;color:var(--muted);text-align:center;padding:10px 16px;background:var(--mist)}
+</style>
+</head>
+<body>
+<div id="demobar" style="background:#2a2f3a;color:#fff;font:14px/1.4 'Open Sans',system-ui,sans-serif;text-align:center;padding:8px 16px">Ontwerpvoorstel met dummytekst Â· geen officiÃ«le pagina van Humanitas DMH Â· <a href="outsite-demo.html" style="color:#FDB900">bekijk zoals in OutSite</a></div><script>if(window.top!==window)document.getElementById('demobar').hidden=true;</script>
+
+<main>
+  <div class="hero">
+    <img class="photo" src="img/hero.jpg" alt="Collega's en cliënten van Humanitas DMH lopen samen door een binnentuin">
+    <div class="shade"></div>
+    <div class="inner"><div class="wrap" style="width:100%">
+      <div class="hero-card">
+        <div class="eyebrow">Jouw preboarding</div>
+        <h1>Welkom bij het team!</h1>
+        <p>Wat fijn dat je voor ons hebt gekozen. Hier vind je alles om rustig en goed voorbereid te starten.</p>
+        <div class="pick" id="pick">
+          <label for="startdate">Wanneer is je eerste werkdag?</label>
+          <input type="date" id="startdate">
+        </div>
+        <div id="countwrap" hidden>
+          <div class="count" id="count" aria-live="polite">
+            <div><b id="cd-d">–</b><span>dagen</span></div>
+            <div><b id="cd-h">–</b><span>uur</span></div>
+            <div><b id="cd-m">–</b><span>min</span></div>
+          </div>
+          <button type="button" class="linkbtn" id="changedate">Startdatum wijzigen</button>
+        </div>
+      </div>
+    </div></div>
+  </div>
+
+  <div class="facts"><div class="wrap">
+    <div class="f"><small>Tijd</small><strong>Melden om 08:55 uur</strong></div>
+    <div class="f"><small>Locatie</small><strong>Staat in je welkomstmail</strong></div>
+    <div class="f"><small>Melden bij</small><strong>Je teamleider</strong></div>
+    <div class="f"><small>Meenemen</small><strong>Geldig ID-bewijs</strong></div>
+  </div></div>
+
+  <section class="welcome"><div class="wrap">
+    <div>
+      <div class="eyebrow">Een woord vooraf</div>
+      <h2>Samen maken we het verschil. Vanaf nu ook met jou.</h2>
+      <div class="body">
+        <p>Bij Humanitas DMH begeleiden we mensen met een (licht) verstandelijke beperking naar een waardevolle plek in de samenleving. Dat doen we vanuit gelijkwaardigheid, en met veel ruimte voor jouw talent.</p>
+        <p>De komende weken gaan snel. Daarom hebben we alles wat je vóór je start nodig hebt op één plek gezet. Zo kun je je eerste dag beginnen met waar het echt om gaat: kennismaken met je collega's en de bewoners.</p>
+      </div>
+      <div class="sign"><div class="av">HD</div><div><b>Namens al je nieuwe collega's</b><span style="color:var(--muted);font-size:.9rem">Humanitas DMH</span></div></div>
+    </div>
+    <div class="video">
+      <img src="img/hero_crop.jpg" alt="Collega's van Humanitas DMH">
+      <button type="button" id="play"><i aria-hidden="true"><svg width="14" height="16" viewBox="0 0 14 16"><path d="M0 0l14 8-14 8z" fill="#0F3067"/></svg></i>Bekijk de welkomstvideo (2 min)</button>
+    </div>
+  </div></section>
+
+  <section class="todo" id="todo"><div class="wrap">
+    <div class="todo-head">
+      <div>
+        <div class="eyebrow">Voor je start</div>
+        <h2>Jouw checklist</h2>
+        <p>Vink voor jezelf af wat je gedaan hebt; dit wordt alleen op dit apparaat bewaard. De officiële taken, zoals het ondertekenen van je contract, staan op je persoonlijke onboardingpagina.</p>
+        <a class="btn" href="#" data-onboarding target="_top" style="margin-top:16px">Naar mijn onboardingpagina →</a>
+      </div>
+      <div class="meter"><div class="lbl"><span>Voortgang</span><span id="pct">0 van 8</span></div><div class="bar"><span id="bar"></span></div></div>
+    </div>
+    <div class="tasks" id="tasks"></div>
+  </div></section>
+
+  <section class="journey"><div class="wrap">
+    <div class="eyebrow">Je eerste maanden</div>
+    <h2>Van je 'ja' tot je je hier thuis voelt</h2>
+    <div class="path">
+      <div class="stop"><div class="dot">Nu</div><div><h3>Voor je start</h3><p>Contract tekenen, documenten aanleveren en je VOG aanvragen.</p></div></div>
+      <div class="stop"><div class="dot">Dag 1</div><div><h3>Eerste werkdag</h3><p>Rondleiding, kennismaken met bewoners en je buddy, laptop en pas ophalen.</p></div></div>
+      <div class="stop"><div class="dot">Wk 1</div><div><h3>Meelopen</h3><p>Je loopt diensten mee en leert het cliëntdossier en de werkafspraken kennen.</p></div></div>
+      <div class="stop"><div class="dot">Mnd 1</div><div><h3>Introductiedag</h3><p>Ontmoet andere nieuwe collega's en de bestuurder tijdens onze introductiedag.</p></div></div>
+      <div class="stop"><div class="dot">Mnd 3</div><div><h3>Terugblik</h3><p>Samen met je teamleider kijk je terug: wat gaat goed en wat heb je nodig?</p></div></div>
+    </div>
+  </div></section>
+
+  <section class="people"><div class="wrap">
+    <div>
+      <img class="teamimg" src="img/team.png" alt="Drie collega's van het team">
+    </div>
+    <div>
+      <div class="eyebrow">Je nieuwe team</div>
+      <h2>Je staat er niet alleen voor</h2>
+      <p class="lead">Je komt in een hecht team van begeleiders, met een gedragsdeskundige en een teamleider die naast je staan. Je eerste weken heb je een vaste buddy die je wegwijs maakt.</p>
+      <div class="buddy">
+        <div class="pcard"><img src="img/amira.jpg" alt="Amira"><div><small>Jouw buddy</small><b>Amira</b><q>Ik haal zoveel voldoening uit dit werk.</q></div></div>
+        <div class="pcard"><img src="img/marcel.jpg" alt="Marcel"><div><small>Cliënt Wonen</small><b>Marcel</b><q>Ik vind het zo gezellig met iedereen.</q></div></div>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="practical"><div class="wrap">
+    <div class="eyebrow">Goed om te weten</div>
+    <h2>Praktische informatie</h2>
+    <div class="grid2">
+      <div>
+        <details open><summary>Wat neem ik mee op mijn eerste dag?</summary><p>Een geldig identiteitsbewijs, je bankpas voor het IBAN-nummer als je dat nog niet hebt doorgegeven, en vooral jezelf. Lunch is de eerste dag voor ons.</p></details>
+        <details><summary>Wat trek ik aan?</summary><p>Er is geen dienstkleding. Draag iets waarin je je prettig voelt en goed kunt bewegen, want je bent veel in actie met bewoners.</p></details>
+        <details><summary>Hoe zit het met reiskosten en parkeren?</summary><p>Je ontvangt een reiskostenvergoeding volgens de cao Gehandicaptenzorg. Hoe het parkeren op jouw locatie geregeld is, hoor je van je teamleider.</p></details>
+        <details><summary>Wanneer krijg ik mijn rooster?</summary><p>Je rooster voor de eerste vier weken staat uiterlijk twee weken voor je start in de roosterapp. Je inloggegevens ontvang je per mail.</p></details>
+        <details><summary>Wanneer wordt mijn salaris betaald?</summary><p>Salaris wordt rond de 25e van de maand uitbetaald. Je loonstrook vind je in AFAS Pocket onder 'Mijn documenten'.</p></details>
+      </div>
+      <aside class="contact">
+        <h3>Vragen voor je start?</h3>
+        <p>Neem gerust contact op met Linda van P&amp;O. Ze helpt je graag op weg.</p>
+        <dl>
+          <dt>Telefoon</dt><dd>030 600 51 70</dd>
+          <dt>E-mail</dt><dd>onboarding@humanitas-dmh.nl</dd>
+          <dt>Bereikbaar</dt><dd>ma t/m vr, 08:30 - 17:00</dd>
+        </dl>
+        <a class="btn" href="#todo">Naar mijn checklist →</a>
+      </aside>
+    </div>
+  </div></section>
+</main>
+
+
+<script>
+(function(){
+  /* ===== Instellingen ===== */
+  var ONBOARDING_URL='https://www.werkenbijhumanitasdmh.nl/'; // TODO: URL van de OutSite-pagina van het type Onboarden
+
+  function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+
+  /* Links naar de onboardingpagina openen in het hoofdvenster, niet in het iFrame */
+  document.querySelectorAll('[data-onboarding]').forEach(function(a){a.href=ONBOARDING_URL;a.target='_top';});
+
+  /* ===== Aftelklok: startdatum kiest de nieuwe collega zelf ===== */
+  var DKEY='hdmh-onb-start',start=null,timer=null;
+  var pick=document.getElementById('pick'),cw=document.getElementById('countwrap'),inp=document.getElementById('startdate');
+  function tick(){
+    var ms=start-new Date();
+    if(ms<=0){document.getElementById('count').innerHTML='<div style="min-width:auto;padding:12px 18px"><b style="font-size:1.1rem">Je bent gestart!</b></div>';return;}
+    var d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);
+    document.getElementById('cd-d').textContent=d;document.getElementById('cd-h').textContent=h;document.getElementById('cd-m').textContent=m;
+  }
+  function setStart(v){
+    var p=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||'');
+    if(!p){pick.hidden=false;cw.hidden=true;return;}
+    start=new Date(+p[1],+p[2]-1,+p[3],9,0,0);
+    pick.hidden=true;cw.hidden=false;tick();clearInterval(timer);timer=setInterval(tick,30000);
+  }
+  inp.addEventListener('change',function(){store(DKEY,inp.value);setStart(inp.value);});
+  document.getElementById('changedate').addEventListener('click',function(){inp.value=store(DKEY)||'';pick.hidden=false;cw.hidden=true;inp.focus();});
+  setStart(store(DKEY));
+
+  var tasks=[
+    ['Arbeidsovereenkomst ondertekenen','Digitaal tekenen op je onboardingpagina of in AFAS Pocket.','Binnen 5 dagen'],
+    ['Persoonsgegevens en IBAN controleren','Klopt je adres, BSN en rekeningnummer?','Binnen 5 dagen'],
+    ['Kopie identiteitsbewijs uploaden','Paspoort of ID-kaart, voor- en achterkant. Geen rijbewijs.','Binnen 5 dagen'],
+    ['VOG aanvragen','Je ontvangt een link van Justis. De kosten vergoeden wij.','3 weken voor start'],
+    ['Diploma\'s en certificaten uploaden','Bijvoorbeeld je mbo/hbo-diploma en eventueel BHV.','3 weken voor start'],
+    ['Loonheffingskorting doorgeven','Geef aan of je de korting bij ons wilt laten toepassen.','3 weken voor start'],
+    ['Pasfoto voor je personeelspas','Een recente foto tegen een lichte achtergrond.','2 weken voor start'],
+    ['E-learning Meldcode en privacy','Twee korte modules van samen ongeveer 45 minuten.','Voor je start']
+  ];
+  var KEY='hdmh-onb-v1',state={};
+  try{state=JSON.parse(store(KEY)||'{}')||{}}catch(e){state={}}
+  var box=document.getElementById('tasks');
+  tasks.forEach(function(t,i){
+    var l=document.createElement('label');l.className='task';
+    l.innerHTML='<input type="checkbox" id="t'+i+'"><div><h3></h3><p></p></div><span class="when"></span>';
+    l.querySelector('h3').textContent=t[0];l.querySelector('p').textContent=t[1];l.querySelector('.when').textContent=t[2];
+    var c=l.querySelector('input');c.checked=!!state[i];
+    c.addEventListener('change',function(){state[i]=c.checked;try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}upd()});
+    box.appendChild(l);
+  });
+  function upd(){
+    var n=0;box.querySelectorAll('.task').forEach(function(l,i){var on=l.querySelector('input').checked;l.classList.toggle('done',on);if(on)n++;});
+    document.getElementById('pct').textContent=n+' van '+tasks.length;
+    document.getElementById('bar').style.width=(n/tasks.length*100)+'%';
+  }
+  upd();
+  document.getElementById('play').addEventListener('click',function(){this.lastChild.textContent='Video volgt in de definitieve versie';});
+
+  /* ===== Hoogte van het iFrame =====
+     1) AFAS methode 2 geeft ?dataurl=... mee. Daaruit is volgens de AFAS-documentatie
+        de URL van het sizing-script op te vragen; we laden elk .js-adres dat in het antwoord staat.
+        (Exact antwoordformaat staat niet in de documentatie: testen in de echte OutSite.)
+     2) Daarnaast sturen we de hoogte zelf via postMessage naar de bovenliggende pagina. */
+  var q=new URLSearchParams(location.search),dataurl=q.get('dataurl');
+  if(dataurl&&window.fetch){
+    fetch(dataurl,{credentials:'include'}).then(function(r){return r.text()}).then(function(t){
+      var urls=(t.match(/https?:\/\/[^"'\s]+?\.js[^"'\s]*/g)||[]);
+      urls.forEach(function(u){var s=document.createElement('script');s.src=u;s.async=true;document.head.appendChild(s);});
+    }).catch(function(){});
+  }
+  var last=0;
+  function sendHeight(){
+    var h=Math.ceil(document.documentElement.scrollHeight);
+    if(h!==last&&window.parent!==window){last=h;try{window.parent.postMessage({type:'hdmh-onboarding-height',height:h},'*')}catch(e){}}
+  }
+  if(window.ResizeObserver){new ResizeObserver(sendHeight).observe(document.body);}
+  window.addEventListener('load',sendHeight);sendHeight();
+})();
+</script>
+</body>
+</html>
