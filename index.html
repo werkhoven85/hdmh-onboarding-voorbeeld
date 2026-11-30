@@ -152,7 +152,12 @@ details p{padding:0 0 18px;color:var(--muted);max-width:60ch}
 .contact p{color:var(--ink);margin-top:10px}
 .contact dl{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin:20px 0 0}
 .contact dt{font-weight:700;color:var(--navy)}
-.contact dd{margin:0;user-select:all}
+.contact dd{margin:0;user-select:all;min-width:0;overflow-wrap:anywhere}
+.grid2 > *{min-width:0}
+summary{overflow-wrap:anywhere}
+@media (max-width:480px){.contact{padding:26px 22px}.contact dl{grid-template-columns:1fr;gap:2px 0}.contact dd{margin-bottom:10px}}
+/* Vangnet: nooit horizontaal schuiven binnen het iFrame */
+html,body{overflow-x:clip;max-width:100%}
 .btn{display:inline-flex;align-items:center;gap:10px;margin-top:24px;background:var(--navy);color:#fff;text-decoration:none;font-weight:700;padding:13px 22px;border-radius:30px}
 .btn:hover{background:var(--sky)}
 @media (max-width:860px){.grid2{grid-template-columns:1fr;gap:36px}}
