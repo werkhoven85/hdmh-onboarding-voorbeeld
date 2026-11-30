@@ -154,6 +154,19 @@ details p{padding:0 0 18px;color:var(--muted);max-width:60ch}
 .contact dt{font-weight:700;color:var(--navy)}
 .contact dd{margin:0;user-select:all;min-width:0;overflow-wrap:anywhere}
 .grid2 > *{min-width:0}
+/* Uitvraag in één keer: 3 stappen */
+.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:16px}
+.fstep{background:#fff;border:1px solid var(--line);border-radius:16px 16px 44px 16px;padding:24px 24px 28px;min-width:0;display:flex;flex-direction:column;gap:10px}
+.fstep:nth-child(2){border-color:var(--sky);box-shadow:0 12px 30px rgba(15,48,103,.08)}
+.fnum{width:40px;height:40px;border-radius:12px 12px 22px 12px;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800}
+.fstep:nth-child(1) .fnum{background:var(--sun);color:var(--navy)}
+.fstep h3{font-size:1.1rem}
+.fstep p{color:var(--muted);font-size:.95rem}
+.fstep .btn{margin-top:auto;align-self:flex-start}
+.ready{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ready li{display:flex;gap:10px;font-size:.95rem}
+.ready li::before{content:"";flex:none;width:18px;height:18px;margin-top:3px;border-radius:6px 6px 10px 6px;background:var(--sky) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%23fff' stroke-width='2.5'%3E%3Cpath d='M2 6.5l2.5 2.5L10 3.5'/%3E%3C/svg%3E") center/12px no-repeat}
+@media (max-width:860px){.flow{grid-template-columns:1fr}}
 summary{overflow-wrap:anywhere}
 @media (max-width:480px){.contact{padding:26px 22px}.contact dl{grid-template-columns:1fr;gap:2px 0}.contact dd{margin-bottom:10px}}
 /* Vangnet: nooit horizontaal schuiven binnen het iFrame */
@@ -208,7 +221,7 @@ footer.site .wrap{padding-block:26px;text-align:center}
       <h2>Samen maken we het verschil. Vanaf nu ook met jou.</h2>
       <div class="body">
         <p>Bij Humanitas DMH begeleiden we mensen met een (licht) verstandelijke beperking naar een waardevolle plek in de samenleving. Dat doen we vanuit gelijkwaardigheid, en met veel ruimte voor jouw talent.</p>
-        <p>De komende weken gaan snel. Daarom hebben we alles wat je vóór je start nodig hebt op één plek gezet. Zo kun je je eerste dag beginnen met waar het echt om gaat: kennismaken met je collega's en de bewoners.</p>
+        <p>Op deze pagina lees je wat je vóór je start kunt verwachten en wat je nog moet regelen. Zo kun je je eerste dag beginnen met waar het echt om gaat: kennismaken met je collega's en de bewoners.</p>
       </div>
       <div class="sign"><div class="av">HD</div><div><b>Namens al je nieuwe collega's</b><span style="color:var(--muted);font-size:.9rem">Humanitas DMH</span></div></div>
     </div>
@@ -222,21 +235,42 @@ footer.site .wrap{padding-block:26px;text-align:center}
     <div class="todo-head">
       <div>
         <div class="eyebrow">Voor je start</div>
-        <h2>Jouw checklist</h2>
-        <p>Vink voor jezelf af wat je gedaan hebt; dit wordt alleen op dit apparaat bewaard. De officiële taken, zoals het ondertekenen van je contract, staan op je persoonlijke onboardingpagina.</p>
-        <a class="btn" href="#" data-onboarding target="_top" style="margin-top:16px">Naar mijn onboardingpagina →</a>
+        <h2>Eén keer invullen, dan gaan we van start</h2>
+        <p>We vragen al je gegevens in één keer op via je persoonlijke onboardingpagina. Zodra je die hebt ingevuld, starten wij je onboarding. Het invullen duurt ongeveer 15 minuten.</p>
       </div>
-      <div class="meter"><div class="lbl"><span>Voortgang</span><span id="pct">0 van 8</span></div><div class="bar"><span id="bar"></span></div></div>
     </div>
-    <div class="tasks" id="tasks"></div>
+    <ol class="flow">
+      <li class="fstep">
+        <span class="fnum">1</span>
+        <h3>Houd dit bij de hand</h3>
+        <ul class="ready">
+          <li>Je adres en BSN</li>
+          <li>Je identiteitsbewijs (paspoort of ID-kaart, geen rijbewijs)</li>
+          <li>Je IBAN-rekeningnummer</li>
+          <li>Je keuze voor de loonheffingskorting</li>
+          <li>Je diploma's en certificaten (bijvoorbeeld als foto of pdf)</li>
+        </ul>
+      </li>
+      <li class="fstep">
+        <span class="fnum">2</span>
+        <h3>Vul alles in één keer in</h3>
+        <p>Op je onboardingpagina vul je je gegevens aan, upload je de documenten en onderteken je digitaal je arbeidsovereenkomst.</p>
+        <a class="btn" href="#" data-onboarding target="_top">Naar mijn onboardingpagina →</a>
+      </li>
+      <li class="fstep">
+        <span class="fnum">3</span>
+        <h3>Wij regelen de rest</h3>
+        <p>Na het insturen zetten wij alles voor je klaar. Op je eerste werkdag ontvang je de uitnodiging voor de app AFAS Pocket.</p>
+      </li>
+    </ol>
   </div></section>
 
   <section class="journey"><div class="wrap">
     <div class="eyebrow">Je eerste maanden</div>
     <h2>Van je 'ja' tot je je hier thuis voelt</h2>
     <div class="path">
-      <div class="stop"><div class="dot">Nu</div><div><h3>Voor je start</h3><p>Contract tekenen, documenten aanleveren en je VOG aanvragen.</p></div></div>
-      <div class="stop"><div class="dot">Dag 1</div><div><h3>Eerste werkdag</h3><p>Rondleiding, kennismaken met bewoners en je buddy, laptop en pas ophalen.</p></div></div>
+      <div class="stop"><div class="dot">Nu</div><div><h3>Voor je start</h3><p>Je vult je gegevens in één keer in en ondertekent je contract. Daarna starten wij je onboarding.</p></div></div>
+      <div class="stop"><div class="dot">Dag 1</div><div><h3>Eerste werkdag</h3><p>Rondleiding, kennismaken met bewoners en je buddy, en je laptop en accounts ontvangen.</p></div></div>
       <div class="stop"><div class="dot">Wk 1</div><div><h3>Meelopen</h3><p>Je loopt diensten mee en leert het cliëntdossier en de werkafspraken kennen.</p></div></div>
       <div class="stop"><div class="dot">Mnd 1</div><div><h3>Introductiedag</h3><p>Ontmoet andere nieuwe collega's en de bestuurder tijdens onze introductiedag.</p></div></div>
       <div class="stop"><div class="dot">Mnd 3</div><div><h3>Terugblik</h3><p>Samen met je teamleider kijk je terug: wat gaat goed en wat heb je nodig?</p></div></div>
@@ -263,7 +297,7 @@ footer.site .wrap{padding-block:26px;text-align:center}
     <h2>Praktische informatie</h2>
     <div class="grid2">
       <div>
-        <details open><summary>Wat neem ik mee op mijn eerste dag?</summary><p>Een geldig identiteitsbewijs, je bankpas voor het IBAN-nummer als je dat nog niet hebt doorgegeven, en vooral jezelf. Lunch is de eerste dag voor ons.</p></details>
+        <details open><summary>Wat neem ik mee op mijn eerste dag?</summary><p>Een geldig identiteitsbewijs en vooral jezelf. Lunch is de eerste dag voor ons.</p></details>
         <details><summary>Wat trek ik aan?</summary><p>Er is geen dienstkleding. Draag iets waarin je je prettig voelt en goed kunt bewegen, want je bent veel in actie met bewoners.</p></details>
         <details><summary>Hoe zit het met reiskosten en parkeren?</summary><p>Je ontvangt een reiskostenvergoeding volgens de cao Gehandicaptenzorg. Hoe het parkeren op jouw locatie geregeld is, hoor je van je teamleider.</p></details>
         <details><summary>Wanneer krijg ik mijn rooster?</summary><p>Je rooster voor de eerste vier weken staat uiterlijk twee weken voor je start in de roosterapp. Je inloggegevens ontvang je per mail.</p></details>
@@ -277,7 +311,7 @@ footer.site .wrap{padding-block:26px;text-align:center}
           <dt>E-mail</dt><dd>onboarding@humanitas-dmh.nl</dd>
           <dt>Bereikbaar</dt><dd>ma t/m vr, 08:30 - 17:00</dd>
         </dl>
-        <a class="btn" href="#todo">Naar mijn checklist →</a>
+        <a class="btn" href="#" data-onboarding target="_top">Naar mijn onboardingpagina →</a>
       </aside>
     </div>
   </div></section>
@@ -313,33 +347,6 @@ footer.site .wrap{padding-block:26px;text-align:center}
   document.getElementById('changedate').addEventListener('click',function(){inp.value=store(DKEY)||'';pick.hidden=false;cw.hidden=true;inp.focus();});
   setStart(store(DKEY));
 
-  var tasks=[
-    ['Arbeidsovereenkomst ondertekenen','Digitaal tekenen op je onboardingpagina of in AFAS Pocket.','Binnen 5 dagen'],
-    ['Persoonsgegevens en IBAN controleren','Klopt je adres, BSN en rekeningnummer?','Binnen 5 dagen'],
-    ['Kopie identiteitsbewijs uploaden','Paspoort of ID-kaart, voor- en achterkant. Geen rijbewijs.','Binnen 5 dagen'],
-    ['VOG aanvragen','Je ontvangt een link van Justis. De kosten vergoeden wij.','3 weken voor start'],
-    ['Diploma\'s en certificaten uploaden','Bijvoorbeeld je mbo/hbo-diploma en eventueel BHV.','3 weken voor start'],
-    ['Loonheffingskorting doorgeven','Geef aan of je de korting bij ons wilt laten toepassen.','3 weken voor start'],
-    ['Pasfoto voor je personeelspas','Een recente foto tegen een lichte achtergrond.','2 weken voor start'],
-    ['E-learning Meldcode en privacy','Twee korte modules van samen ongeveer 45 minuten.','Voor je start']
-  ];
-  var KEY='hdmh-onb-v1',state={};
-  try{state=JSON.parse(store(KEY)||'{}')||{}}catch(e){state={}}
-  var box=document.getElementById('tasks');
-  tasks.forEach(function(t,i){
-    var l=document.createElement('label');l.className='task';
-    l.innerHTML='<input type="checkbox" id="t'+i+'"><div><h3></h3><p></p></div><span class="when"></span>';
-    l.querySelector('h3').textContent=t[0];l.querySelector('p').textContent=t[1];l.querySelector('.when').textContent=t[2];
-    var c=l.querySelector('input');c.checked=!!state[i];
-    c.addEventListener('change',function(){state[i]=c.checked;try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}upd()});
-    box.appendChild(l);
-  });
-  function upd(){
-    var n=0;box.querySelectorAll('.task').forEach(function(l,i){var on=l.querySelector('input').checked;l.classList.toggle('done',on);if(on)n++;});
-    document.getElementById('pct').textContent=n+' van '+tasks.length;
-    document.getElementById('bar').style.width=(n/tasks.length*100)+'%';
-  }
-  upd();
   document.getElementById('play').addEventListener('click',function(){this.lastChild.textContent='Video volgt in de definitieve versie';});
 
   /* ===== Hoogte van het iFrame =====
