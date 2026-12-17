@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Welkom bij Humanitas DMH</title>
+
+  <!--
+    Pre-boardingpagina Humanitas DMH
+    ---------------------------------
+    Deze pagina wordt in AFAS OutSite getoond via een integratiepagina (iFrame).
+    Logo, menu en footer komen van OutSite zelf; deze pagina bevat alleen de inhoud.
+    Uitleg over structuur, aanpassen en hosten: zie README.md.
+  -->
+
+  <!-- Lettertype (Open Sans, huisstijl). Zie README voor zelf hosten i.v.m. AVG. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap">
+
+  <link rel="stylesheet" href="css/onboarding.css">
+</head>
+<body>
+<div id="demobar" style="background:#2a2f3a;color:#fff;font:14px/1.4 system-ui,sans-serif;text-align:center;padding:8px 16px">Ontwerpvoorstel &middot; geen offici&euml;le pagina van Humanitas DMH &middot; <a href="outsite-demo.html" style="color:#FDB900">bekijk zoals in OutSite</a></div><script>if(window.top!==window)document.getElementById('demobar').hidden=true;</script>
+
+<main>
+
+  <!-- ============================================================
+       1. HERO – welkom + aftelklok naar de eerste werkdag
+       ============================================================ -->
+  <section class="hero" aria-labelledby="hero-title">
+    <img class="hero__photo" src="img/hero-groep.jpg"
+         alt="Collega's en cliënten van Humanitas DMH lopen samen door een binnentuin">
+
+    <div class="hero__inner">
+      <div class="container">
+        <div class="hero__card">
+          <p class="eyebrow eyebrow--dark">Jouw pre-boarding</p>
+          <h1 id="hero-title" class="hero__title">Welkom bij Humanitas DMH</h1>
+          <p class="hero__subtitle">Een compacte voorbereiding op je eerste werkdag</p>
+          <p>Fijn dat je bij ons komt werken! Hier maak je alvast kennis met wie we zijn, waar we voor staan en wat je praktisch kunt verwachten.</p>
+
+          <!-- Aftelklok: de bezoeker kiest zelf de startdatum (wordt onthouden in de browser). Logica: js/onboarding.js -->
+          <div class="countdown-picker" data-countdown-picker>
+            <label for="startdate">Wanneer is je eerste werkdag?</label>
+            <input type="date" id="startdate">
+          </div>
+          <div data-countdown hidden>
+            <div class="countdown" aria-live="polite">
+              <div class="countdown__unit"><span class="countdown__number" data-countdown-days>–</span><span class="countdown__label">dagen</span></div>
+              <div class="countdown__unit"><span class="countdown__number" data-countdown-hours>–</span><span class="countdown__label">uur</span></div>
+              <div class="countdown__unit"><span class="countdown__number" data-countdown-minutes>–</span><span class="countdown__label">min</span></div>
+            </div>
+            <p class="countdown__done" data-countdown-done hidden>Je bent gestart!</p>
+            <button type="button" class="link-button" data-countdown-reset>Startdatum wijzigen</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       2. KERNINFO – vier korte feiten in een donkerblauwe balk
+       ============================================================ -->
+  <section class="facts" aria-label="Belangrijk om te weten">
+    <div class="container facts__grid">
+      <div class="facts__item"><span class="facts__label">Eerste werkdag</span><strong>Spreek vooraf tijd en plek af met je team</strong></div>
+      <div class="facts__item"><span class="facts__label">Jouw buddy</span><strong>Weet je nog niet wie? Vraag je leidinggevende</strong></div>
+      <div class="facts__item"><span class="facts__label">Laptop</span><strong>Ophalen op het Centraal Bureau in Nieuwegein</strong></div>
+      <div class="facts__item"><span class="facts__label">Introductie</span><strong>Driedaagse met andere nieuwe collega's</strong></div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       3. WAAR WE VOOR STAAN – missie, kernwaarden, visie, historie
+       ============================================================ -->
+  <section class="section" aria-labelledby="mission-title">
+    <div class="container">
+
+      <div class="split">
+        <div>
+          <p class="eyebrow" id="mission-title">Waar Humanitas DMH voor staat</p>
+          <p class="mission-quote">Samen voor jouw plek in het hart van de samenleving.</p>
+          <p class="lead">De persoon voor wie we het doen staat centraal. Een plek in het hart van de samenleving gaat zowel over een fysieke plek als over erbij horen. Dat geven we samen vorm.</p>
+        </div>
+        <img class="leaf-photo" src="img/groep-buiten.jpg" alt="Collega's en cliënten van Humanitas DMH samen buiten">
+      </div>
+
+      <!-- Kernwaarden: drie gekleurde kaarten (blauw, lichtblauw, geel) -->
+      <div class="values">
+        <div class="value-card value-card--navy">
+          <h3>Eigen regie</h3>
+          <p>We werken samen aan de ontwikkeling en invulling van eigen regie.</p>
+        </div>
+        <div class="value-card value-card--sky">
+          <h3>Verantwoordelijkheid</h3>
+          <p>We nemen verantwoordelijkheid voor onszelf en voor andere mensen.</p>
+        </div>
+        <div class="value-card value-card--sun">
+          <h3>Gelijkwaardigheid</h3>
+          <p>We voelen ons gelijk aan en verbonden met andere mensen in de samenleving.</p>
+        </div>
+      </div>
+
+      <div class="columns-3">
+        <div>
+          <h3 class="block-title">Onze humanistische basis</h3>
+          <p class="muted">Binnen het humanisme staat de mens centraal. Iedereen is welkom. We geloven in gelijke kansen en in de ruimte om zelf keuzes te maken, mee te doen, te leren en te groeien. Dat zie je terug in onze ondersteuning aan cliënten én in hoe we met medewerkers omgaan.</p>
+        </div>
+        <div>
+          <h3 class="block-title">Onze visie in het kort</h3>
+          <ul class="bullet-list">
+            <li>We ondersteunen mensen zoveel mogelijk in hun eigen omgeving, dichtbij het dagelijks leven.</li>
+            <li>We betrekken familie, vrienden en andere mensen die belangrijk zijn.</li>
+            <li>De cliënt staat aan het roer en bepaalt de eigen koers.</li>
+            <li>We kijken naar wat wél kan, ook wanneer iemand beperkingen ervaart.</li>
+            <li>We willen bijdragen aan een kleurrijke samenleving waarin iedereen mee kan doen en van waarde is.</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="block-title">Een stukje geschiedenis</h3>
+          <p class="muted">Humanitas DMH vindt haar oorsprong in de humanistische beweging. In <span class="highlight">1983</span> richtte een groep ouders van kinderen met een (licht) verstandelijke beperking de Stichting Humanitas voor Verstandelijk Gehandicaptenzorg op. Zij zochten zorg op maat, gebaseerd op gelijkwaardigheid, vertrouwen en betrokkenheid van ouders en verwanten.</p>
+
+          <h3 class="block-title block-title--spaced">Zo zijn we georganiseerd</h3>
+          <ul class="pills">
+            <li>Rayon Noord</li>
+            <li>Rayon Midden</li>
+            <li>Rayon Zuid</li>
+          </ul>
+          <p class="muted">Het managementteam geeft richting aan de organisatie. Het Centraal Bureau en de ondersteunende diensten helpen teams onder andere op het gebied van personeel, financiën, kwaliteit en informatievoorziening. De ondernemingsraad vertegenwoordigt de medewerkers en praat mee over onderwerpen die het werk en de organisatie raken.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       4. ONDERSTEUNING – zes vormen van zorg + Homerun
+       ============================================================ -->
+  <section class="section section--light" aria-labelledby="support-title">
+    <div class="container">
+      <p class="eyebrow">Wat we doen</p>
+      <h2 id="support-title" class="section-title">Wat voor ondersteuning bieden we?</h2>
+      <p class="lead">Humanitas DMH ondersteunt mensen met uiteenlopende hulpvragen, van mensen zonder verstandelijke beperking met een ondersteuningsvraag tot mensen met een (licht) verstandelijke beperking en meervoudige problematiek.</p>
+
+      <!-- Iconen zijn inline SVG (geen losse bestanden nodig) -->
+      <ul class="care-list">
+        <li class="care-item">
+          <span class="icon-tile icon-tile--navy" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span>
+          Begeleid wonen
+        </li>
+        <li class="care-item">
+          <span class="icon-tile icon-tile--sky" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="10" r="3"/><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/></svg></span>
+          Ambulante begeleiding
+        </li>
+        <li class="care-item">
+          <span class="icon-tile icon-tile--sun" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21C6 17 3 13.5 3 9.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 9 2.5c0 4-3 7.5-9 11.5z"/></svg></span>
+          Langdurige zorg
+        </li>
+        <li class="care-item">
+          <span class="icon-tile icon-tile--navy" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></span>
+          Diagnostiek en behandeling
+        </li>
+        <li class="care-item">
+          <span class="icon-tile icon-tile--sky" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg></span>
+          Dagbesteding
+        </li>
+        <li class="care-item">
+          <span class="icon-tile icon-tile--sun" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></span>
+          Forensische zorg
+        </li>
+      </ul>
+
+      <div class="callout">
+        <span class="callout__tag">Homerun</span>
+        <p><strong>Een bekende aanpak binnen Humanitas DMH is Homerun:</strong> trajectbegeleiding op maat voor (jong)volwassenen met een licht verstandelijke beperking en problemen op meerdere leefgebieden. Daarnaast ondersteunen we onder andere mensen met een ernstige meervoudige beperking en werken teams met methodieken die passen bij de cliënt en diens situatie.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       5. JE STAAT ER NIET ALLEEN VOOR – buddy + tijdlijn
+       ============================================================ -->
+  <section class="section section--dark" aria-labelledby="buddy-title">
+    <div class="container">
+
+      <div class="split split--image-left">
+        <img class="team-photo" src="img/team.png" alt="Drie collega's van Humanitas DMH">
+        <div>
+          <p class="eyebrow">Je staat er niet alleen voor</p>
+          <h2 id="buddy-title" class="section-title">Jouw buddy</h2>
+          <p class="lead">Iedere nieuwe medewerker krijgt een buddy. Je buddy maakt je wegwijs, helpt bij praktische vragen en denkt met je mee tijdens je eerste periode. Weet je nog niet wie jouw buddy is? Vraag dit dan aan je leidinggevende.</p>
+        </div>
+      </div>
+
+      <!-- Tijdlijn: horizontaal op desktop, verticaal op mobiel -->
+      <ol class="timeline">
+        <li class="timeline__step">
+          <span class="timeline__marker timeline__marker--first">Voor<br>je start</span>
+          <div>
+            <h3>Voorbereiden</h3>
+            <p>Je regelt je contract, diploma's en VOG en spreekt af waar en hoe laat je wordt verwacht.</p>
+          </div>
+        </li>
+        <li class="timeline__step">
+          <span class="timeline__marker">Dag 1</span>
+          <div>
+            <h3>Eerste werkdag</h3>
+            <p>De ontvangst verschilt per team, locatie en functie. Je buddy en collega's helpen je om rustig te landen.</p>
+          </div>
+        </li>
+        <li class="timeline__step">
+          <span class="timeline__marker">Eerste<br>dagen</span>
+          <div>
+            <h3>Centraal Bureau</h3>
+            <p>In Nieuwegein krijg je je laptop en, als je functie dat vraagt, een mobiele telefoon. Je maakt kennis met digitaal werken, zoals Pluriform en de urenregistratie.</p>
+          </div>
+        </li>
+        <li class="timeline__step">
+          <span class="timeline__marker">Daarna</span>
+          <div>
+            <h3>Introductiedriedaagse</h3>
+            <p>Je ontmoet andere nieuwe collega's en het management en leert meer over de organisatie en haar kernwaarden.</p>
+          </div>
+        </li>
+      </ol>
+      <p class="timeline__note">Voor het bezoek aan het Centraal Bureau ontvang je een uitnodiging per e-mail. Deze activiteiten horen bij je onboarding en vinden plaats nadat je in dienst bent gestart.</p>
+
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       6. EERSTE WERKDAG – checklist + praktische tips
+       ============================================================ -->
+  <section class="section" aria-labelledby="firstday-title">
+    <div class="container">
+      <p class="eyebrow">Voorbereiding op je eerste werkdag</p>
+      <h2 id="firstday-title" class="section-title">Klaar voor de start?</h2>
+      <p class="lead">De ontvangst verschilt per team, locatie en functie. Spreek vooraf af hoe laat en waar je wordt verwacht.</p>
+
+      <div class="columns-2">
+
+        <!-- Checklist: vinkjes worden alleen in de browser van de bezoeker bewaard. Logica: js/onboarding.js -->
+        <div class="checklist" data-checklist>
+          <h3 class="block-title">Checklist vóór je start</h3>
+          <div class="progress">
+            <div class="progress__text"><span>Afgevinkt</span><span data-checklist-count>0 van 4</span></div>
+            <div class="progress__track"><span class="progress__bar" data-checklist-bar></span></div>
+          </div>
+          <ul class="checklist__items">
+            <li><label class="check"><input type="checkbox" id="check-contract"><span>Is je ondertekende arbeidsovereenkomst in AFAS geüpload?</span></label></li>
+            <li><label class="check"><input type="checkbox" id="check-diplomas"><span>Staan je diploma's geregistreerd in AFAS?</span></label></li>
+            <li><label class="check"><input type="checkbox" id="check-vog"><span>Heb je de e-mail van de personeels- en salarisadministratie over je VOG ontvangen en de aanvraag afgerond?</span></label></li>
+            <li><label class="check"><input type="checkbox" id="check-buddy"><span>Weet je wie je buddy is? Vraag dit anders aan je leidinggevende.</span></label></li>
+          </ul>
+          <!-- target="_top": opent AFAS in het hele venster, niet binnen het iFrame. URL instellen in js/onboarding.js -->
+          <a class="button" href="https://www.werkenbijhumanitasdmh.nl/mijn-sollicitaties-prs/overzicht" target="_top" data-afas-link>Naar mijn gegevens in AFAS →</a>
+          <p class="small-print">Je vinkjes worden alleen op dit apparaat bewaard.</p>
+        </div>
+
+        <div>
+          <h3 class="block-title">Praktische tips</h3>
+          <ul class="tips">
+            <li class="tip">
+              <span class="icon-tile icon-tile--soft" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 3v8a3 3 0 0 0 6 0V3M7 3v18M17 3c-2 0-3 3-3 6s1 4 3 4v8"/></svg></span>
+              <div><strong>Eten</strong><p>Stem met je buddy af hoe ontbijt, lunch of avondeten op jouw locatie is geregeld. Neem bij twijfel zelf iets mee.</p></div>
+            </li>
+            <li class="tip">
+              <span class="icon-tile icon-tile--soft" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 3l4 3 4-3 5 4-3 4-2-1v11H8V10l-2 1-3-4z"/></svg></span>
+              <div><strong>Kleding</strong><p>Draag kleding waarin je je prettig voelt en die passend en professioneel is voor je rol en de mensen die je ontmoet.</p></div>
+            </li>
+            <li class="tip">
+              <span class="icon-tile icon-tile--soft" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg></span>
+              <div><strong>Werkkleding</strong><p>Vraag vooraf of voor jouw functie specifieke kleding nodig is.</p></div>
+            </li>
+            <li class="tip">
+              <span class="icon-tile icon-tile--soft" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+              <div><strong>Tijd, locatie en contactpersoon</strong><p>Controleer deze vooraf voor je eerste werkdag.</p></div>
+            </li>
+            <li class="tip">
+              <span class="icon-tile icon-tile--soft" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></span>
+              <div><strong>Je vragen</strong><p>Noteer de vragen die je tijdens je eerste dag wilt stellen.</p></div>
+            </li>
+          </ul>
+          <p class="reassure">Zenuwen horen erbij. Neem de tijd, kijk rustig om je heen en stel je vragen. Fouten maken mag, daar leren we samen van.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       7. HANDIGE ANTWOORDEN + MINIWOORDENBOEK
+       ============================================================ -->
+  <section class="section section--light" aria-labelledby="faq-title">
+    <div class="container columns-2 columns-2--wide-left">
+
+      <div>
+        <p class="eyebrow">Handige antwoorden</p>
+        <h2 id="faq-title" class="section-title">Waar kun je terecht?</h2>
+
+        <!-- Uitklapbare vragen: standaard HTML <details>, werkt zonder JavaScript -->
+        <div class="faq">
+          <details open>
+            <summary>Waar kan ik terecht met vragen over mijn contract of salaris?</summary>
+            <div class="faq__answer"><p>Bij de personeels- en salarisadministratie (PSA).</p></div>
+          </details>
+          <details>
+            <summary>In welk rayon werk ik?</summary>
+            <div class="faq__answer">
+              <dl class="key-value">
+                <dt>Noord</dt><dd>Friesland, Groningen, Drenthe, Overijssel en Gelderland</dd>
+                <dt>Midden</dt><dd>Den Haag en omgeving, Utrecht, Noord-Holland en Flevoland</dd>
+                <dt>Zuid</dt><dd>Rotterdam en zuidelijker, waaronder Barendrecht, Oud-Beijerland, Dordrecht, Brabant en Zeeland</dd>
+              </dl>
+            </div>
+          </details>
+          <details>
+            <summary>Wie is mijn HR-adviseur?</summary>
+            <div class="faq__answer"><p>Elk rayon heeft een eigen HR-adviseur; het Centraal Bureau valt onder rayon Midden. Je leidinggevende vertelt je wie jouw HR-adviseur is.</p></div>
+          </details>
+          <details>
+            <summary>Wie is mijn rayondirecteur?</summary>
+            <div class="faq__answer"><p>Elk rayon (Noord, Midden en Zuid) heeft een eigen rayondirecteur. Je leidinggevende vertelt je wie dat voor jou is.</p></div>
+          </details>
+          <details>
+            <summary>Waar kan ik terecht met een vraag over een applicatie?</summary>
+            <div class="faq__answer"><p>Bij GRIP. Maak hiervoor een ticket aan via het Zelf Service Portaal.</p></div>
+          </details>
+        </div>
+      </div>
+
+      <aside class="glossary" aria-labelledby="glossary-title">
+        <h3 id="glossary-title" class="block-title">Miniwoordenboek</h3>
+        <dl class="glossary__list">
+          <dt>HDMH</dt><dd>Humanitas Dienstverlening aan Mensen met een Hulpvraag</dd>
+          <dt>CB</dt><dd>Centraal Bureau</dd>
+          <dt>PSA</dt><dd>Personeels- en salarisadministratie</dd>
+          <dt>GRIP</dt><dd>Gebundelde Regie op Informatiemanagement en Projecten</dd>
+          <dt>LVB</dt><dd>Licht verstandelijke beperking</dd>
+          <dt>EMB</dt><dd>Ernstig meervoudige beperking</dd>
+          <dt>FZ</dt><dd>Forensische zorg</dd>
+          <dt>OR</dt><dd>Ondernemingsraad</dd>
+          <dt>MT</dt><dd>Managementteam</dd>
+          <dt>AFAS</dt><dd>Het portaal voor onder andere personeelszaken</dd>
+          <dt>VOG</dt><dd>Verklaring Omtrent het Gedrag</dd>
+        </dl>
+      </aside>
+
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       8. AFSLUITING
+       ============================================================ -->
+  <section class="section section--dark section--center" aria-labelledby="bye-title">
+    <div class="container">
+      <h2 id="bye-title" class="closing-title">Tot snel!</h2>
+      <p class="closing-text">We hopen dat deze informatie je helpt om met een goed en welkom gevoel aan je nieuwe baan te beginnen. Neem je vragen mee naar je buddy, leidinggevende of nieuwe collega's. We kijken uit naar je komst!</p>
+    </div>
+  </section>
+
+</main>
+
+<script src="js/onboarding.js"></script>
+</body>
+</html>

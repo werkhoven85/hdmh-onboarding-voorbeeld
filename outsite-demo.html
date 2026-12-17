@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Voorbeeld: onboarding in OutSite</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&display=swap">
+<style>
+/* Simulatie van de OutSite-integratiepagina: header zoals op de site, daaronder het iFrame */
+:root{--navy:#0F3067;--sun:#FDB900}
+html,body{margin:0}
+body{font-family:'Open Sans',system-ui,'Segoe UI',Arial,sans-serif;background:#fff;color:#1b2b4a}
+.demo{background:#2a2f3a;color:#fff;font-size:.85rem;text-align:center;padding:8px 16px}
+.site-header{max-width:1440px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px))}
+.site-header .logo img{height:120px;width:auto;display:block}
+.site-header nav ul{list-style:none;margin:0;padding:14px 0 18px;display:flex;gap:6px 26px;flex-wrap:wrap}
+.site-header nav a{font-weight:700;font-size:18px;color:var(--navy);text-decoration:none}
+.site-header nav a:hover{color:var(--sun)}
+@media (max-width:640px){.site-header .logo img{height:72px}.site-header nav ul{flex-wrap:nowrap;overflow-x:auto;gap:22px}.site-header nav a{font-size:16px;white-space:nowrap}}
+iframe{display:block;width:100%;border:0;height:2400px}
+</style>
+</head>
+<body>
+<div class="demo">Ontwerpvoorstel · simulatie van een AFAS OutSite-integratiepagina · geen officiële pagina van Humanitas DMH</div>
+<header class="site-header">
+  <a class="logo" href="#"><img src="img/logo.png" alt="Werken bij St. Humanitas DMH"></a>
+  <nav aria-label="Menu"><ul>
+    <li><a href="#">Home</a></li><li><a href="#">Vacatures</a></li><li><a href="#">Flexpool</a></li><li><a href="#">Vrijwilligers</a></li><li><a href="#">Sollicitatie informatie</a></li><li><a href="#">Over ons</a></li><li><a href="#">Log-in</a></li>
+  </ul></nav>
+</header>
+<iframe id="frame" src="index.html" title="Onboarding"></iframe>
+<script>
+window.addEventListener('message',function(e){
+  if(e.data&&e.data.type==='hdmh-onboarding-height'&&e.data.height>0){document.getElementById('frame').style.height=e.data.height+'px';}
+});
+</script>
+</body>
+</html>
